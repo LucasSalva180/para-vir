@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Para vos, Vir</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: "Georgia", serif;
+  background: linear-gradient(180deg, #081c15, #001219);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* ✨ FONDO ANIMADO */
+.snow {
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 20% 30%, #fff, transparent),
+    radial-gradient(1px 1px at 60% 50%, #fff, transparent),
+    radial-gradient(2px 2px at 80% 20%, #fff, transparent);
+  opacity: 0.35;
+  animation: snow 8s infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes snow {
+  from { opacity: 0.25; }
+  to { opacity: 0.45; }
+}
+
+.santa {
+  position: fixed;
+  top: 18%;
+  left: -200px;
+  font-size: 72px;
+  opacity: 0.22;
+  animation: fly 35s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes fly {
+  to { transform: translateX(140vw); }
+}
+
+/* 📜 CONTENEDOR */
+.wrapper {
+  display: flex;
+  justify-content: center;
+  padding: 40px 16px 70px;
+}
+
+.envelope {
+  width: 100%;
+  max-width: 420px;
+  cursor: pointer;
+}
+
+/* CERRADA */
+.closed {
+  background: linear-gradient(135deg, #c1121f, #780000);
+  color: #fff;
+  padding: 42px 22px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.6);
+  transition: transform 0.6s ease;
+}
+
+.closed:hover {
+  transform: scale(1.02);
+}
+
+.closed span {
+  display: block;
+  margin-top: 14px;
+  font-size: 0.9em;
+  opacity: 0.9;
+}
+
+/* ABIERTA */
+.letter {
+  display: none;
+  background: rgba(255, 250, 243, 0.98);
+  color: #2b2b2b;
+  border-radius: 20px;
+  padding: 30px 24px 36px;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+  animation: open 1.2s ease forwards;
+}
+
+@keyframes open {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.letter h2 {
+  text-align: center;
+  font-weight: normal;
+  margin-top: 0;
+}
+
+.letter p {
+  line-height: 1.65;
+  font-size: 1em;
+  margin: 10px 0;
+}
+
+.signature {
+  text-align: center;
+  margin-top: 26px;
+  font-size: 1.1em;
+}
+
+.hint {
+  text-align: center;
+  margin-top: 18px;
+  font-size: 0.8em;
+  opacity: 0.7;
+  color: #fff;
+}
+</style>
+</head>
+
+<body>
+
+<div class="snow"></div>
+<div class="santa">🎅🛷</div>
+
+<div class="wrapper">
+  <div class="envelope" onclick="openLetter()">
+
+    <div id="closed" class="closed">
+      🎄 Para vos, Vir 💫
+      <span>Tocá para abrir la carta</span>
+    </div>
+
+    <div id="letter" class="letter">
+      <h2>Querida Vir:</h2>
+
+      <p>Este año me dejó muchas cosas, pero entre las más lindas estás vos.</p>
+      <p>Tu forma de estar, de escuchar, de compartir, incluso en los silencios,
+      hizo que cada momento que compartí con vos fuera único.</p>
+
+      <p>Seguramente ya notaste que soy distinto… por no decir raro.
+      Un poco tímido, un poco extrovertido,
+      con un humor bastante particular
+      (perdón por los malos chistes).</p>
+
+      <p>Pero aun así, con vos siempre sentí que podía ser yo.
+      Gracias por eso. De verdad.</p>
+
+      <p>Verte me hace feliz,
+      y ojalá pueda devolverte eso de alguna manera.</p>
+
+      <p>Qué decirte, Vir…
+      soy un bicho raro
+      y no sé si esta tarjeta es el mejor detalle,
+      pero no quería que esta Navidad pase
+      sin que tengas algo que salga de mí.</p>
+
+      <p>Tampoco sé si la manera en que te trato te agrada,
+      si esperás más, menos,
+      o si simplemente no esperás nada.</p>
+
+      <p><em>(Entre las cosas importantes
+      que a veces olvido
+      por pasar horas programando,
+      estás vos.)</em></p>
+
+      <p>Gracias por ser parte de mi vida.
+      Que en esta Navidad
+      te abrace todo lo bueno
+      que merecés ✨</p>
+
+      <div class="signature">🎄💫</div>
+    </div>
+  </div>
+</div>
+
+<div class="hint">Hecho con cariño</div>
+
+<script>
+function openLetter() {
+  document.getElementById("closed").style.display = "none";
+  document.getElementById("letter").style.display = "block";
+}
+</script>
+
+</body>
+</html>
